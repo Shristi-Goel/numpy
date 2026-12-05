@@ -1,7 +1,7 @@
 import numpy as np
 ### ADVANCED INDEXING 
 ## NORMAL INDEXING AND SLICING 
-"""a= np.arange(24).reshape(6,4)
+a= np.arange(24).reshape(6,4)
 print(a)
 print(a[3::,1:3])
 
@@ -38,7 +38,7 @@ print('\n')
 print(b)
 print("\n")
 print(a+b)
-"""
+
 # different shape
 c=np.arange(1,7).reshape(2,3)
 d=np.arange(7,10).reshape(1,3)
