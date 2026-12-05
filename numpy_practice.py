@@ -1,5 +1,5 @@
 import numpy as np
-"""
+
 ### ADVANCED INDEXING 
 ## NORMAL INDEXING AND SLICING 
 a= np.arange(24).reshape(6,4)
@@ -139,7 +139,7 @@ x=np.linspace(-10,10,100)
 y=1/(1+np.exp(-x))
 plt.plot(x,y)
 plt.show()
-"""
+
 
 ### NumPy Functions
 # np.sort() -> Sorts the array in ascending order
