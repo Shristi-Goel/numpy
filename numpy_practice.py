@@ -1,16 +1,14 @@
 import numpy as np
-
+"""
 ### ADVANCED INDEXING 
 ## NORMAL INDEXING AND SLICING 
 a= np.arange(24).reshape(6,4)
 print(a)
 print(a[3::,1:3])
 
-
 ## Fancy INDEXING 
 print(a[[0,2,4]]) # Specific rows printing in a numpy array
 print(a[:,[0,2,3]]) # Specific columns printing in a numpy array
-
 
 ### BOOLEAN INDEXING
 arr=np.random.randint(1,100,24).reshape(6,4)
@@ -29,9 +27,6 @@ print(arr[(arr%2==0)&(arr>50)])
 
 # find all numbers not divisible by 7
 print(arr[arr%7!=0])
-
-
-
 
 ### BROADCASTING
 ## Describes how NumPy treat arrays with different shapes during arithmetic operations. The smaller array is "broadcast" across the larger array so that they have compatible shapes.
@@ -54,18 +49,18 @@ print("\n")
 print(c+d)
 
 
-
-
 ### Working with mathematical formulas
+
 a=np.arange(1,10)
+
 
 # sigmoid function
 def sigmoid(array):
     return 1/(1+np.exp(-(array)))
 print(sigmoid(a))
 
-# mean squared error
 
+# mean squared error
 actual=np.random.randint(1,50,25)
 predicted=np.random.randint(1,50,25)
 print("\n")
@@ -79,6 +74,7 @@ def mse(actual,predicted):
 
 ans=mse(actual,predicted)
 print("Mean Square Error: ",ans)
+
 
 # Binary Cross Entropy
 y=np.random.randint(0,2,10)
@@ -97,8 +93,8 @@ print("\n")
 print("Binary Cross Entropy: ",ans)
 print("\n")
 
-### Working with missing values
 
+### Working with missing values
 ## working with missing values -> np.nan
 a=np.array([1,2,3,4,np.nan,6])
 print("\n",a)
@@ -109,9 +105,9 @@ print(a[~np.isnan(a)])
 
 
 ### Plotting Graphs
-
 ## Plotting a 2D plot
 # x=y
+
 import matplotlib.pyplot as plt
 
 x=np.linspace(-10,10,100)
@@ -143,5 +139,18 @@ x=np.linspace(-10,10,100)
 y=1/(1+np.exp(-x))
 plt.plot(x,y)
 plt.show()
+"""
 
+### NumPy Functions
+# np.sort() -> Sorts the array in ascending order
+a=np.random.randint(1,100,15)
+print("a: ", a, "\n")
+
+b=np.random.randint(1,100,24).reshape(6,4)
+print("b: ", b, "\n")
+
+print("Sorted a by ascending order: ",np.sort(a), "\n") # ascending order
+print("Sorted a by descending order: ",np.sort(a)[::-1],"\n") # descending order
+print("Sorted b by Rowwise : ",np.sort(b), "\n") # rowwise sorting
+print("Sorted b by Columnwise : ",np.sort(b,axis=0), "\n") # columnwise sorting
 
