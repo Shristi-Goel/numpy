@@ -1,13 +1,16 @@
 import numpy as np
+
 ### ADVANCED INDEXING 
 ## NORMAL INDEXING AND SLICING 
 a= np.arange(24).reshape(6,4)
 print(a)
 print(a[3::,1:3])
 
+
 ## Fancy INDEXING 
 print(a[[0,2,4]]) # Specific rows printing in a numpy array
 print(a[:,[0,2,3]]) # Specific columns printing in a numpy array
+
 
 ### BOOLEAN INDEXING
 arr=np.random.randint(1,100,24).reshape(6,4)
@@ -26,6 +29,8 @@ print(arr[(arr%2==0)&(arr>50)])
 
 # find all numbers not divisible by 7
 print(arr[arr%7!=0])
+
+
 
 
 ### BROADCASTING
@@ -47,3 +52,96 @@ print("\n")
 print(d)
 print("\n")
 print(c+d)
+
+
+
+
+### Working with mathematical formulas
+a=np.arange(1,10)
+
+# sigmoid function
+def sigmoid(array):
+    return 1/(1+np.exp(-(array)))
+print(sigmoid(a))
+
+# mean squared error
+
+actual=np.random.randint(1,50,25)
+predicted=np.random.randint(1,50,25)
+print("\n")
+print(actual)
+
+print("\n")
+print(predicted)
+
+def mse(actual,predicted):
+    return np.mean((actual-predicted)**2)
+
+ans=mse(actual,predicted)
+print("Mean Square Error: ",ans)
+
+# Binary Cross Entropy
+y=np.random.randint(0,2,10)
+p=np.random.uniform(0.01,0.99,10)
+print("\n")
+print("Actual labels: ",y)
+
+print("\n")
+print("Predicted labels: ",p)
+
+def bce(y,p):
+    return -np.mean((y*np.log(p))+((1-y)*np.log(1-p)))
+
+ans=bce(y,p)
+print("\n")
+print("Binary Cross Entropy: ",ans)
+print("\n")
+
+### Working with missing values
+
+## working with missing values -> np.nan
+a=np.array([1,2,3,4,np.nan,6])
+print("\n",a)
+print("\n")
+print(np.isnan(a))
+print(a[~np.isnan(a)])
+
+
+
+### Plotting Graphs
+
+## Plotting a 2D plot
+# x=y
+import matplotlib.pyplot as plt
+
+x=np.linspace(-10,10,100)
+y=x
+plt.plot(x,y)
+plt.show()
+
+# y = x^2
+x=np.linspace(-100,100,100)
+y=x**2
+plt.plot(x,y)
+plt.show()
+
+# y=sin(x)
+x=np.linspace(-10,10,100)
+y=np.sin(x)
+
+plt.plot(x,y)
+plt.show()
+
+# y = xlog(x)
+x=np.linspace(-10,10,100)
+y=x*np.log(x)
+plt.plot(x,y)
+plt.show()
+
+# sigmoid
+x=np.linspace(-10,10,100)
+y=1/(1+np.exp(-x))
+plt.plot(x,y)
+plt.show()
+
+
