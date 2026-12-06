@@ -1,4 +1,6 @@
+from matplotlib.pyplot import axis
 import numpy as np
+
 
 ### ADVANCED INDEXING 
 ## NORMAL INDEXING AND SLICING 
@@ -154,3 +156,74 @@ print("Sorted a by descending order: ",np.sort(a)[::-1],"\n") # descending order
 print("Sorted b by Rowwise : ",np.sort(b), "\n") # rowwise sorting
 print("Sorted b by Columnwise : ",np.sort(b,axis=0), "\n") # columnwise sorting
 
+
+# np.append() -> Appends values to the end of an array
+a=np.append(a,1500)
+print("Appended a: ",a, "\n")
+
+b=np.append(b,np.random.random((b.shape[0],1)),axis=1)
+print("Appended b: ",b,"\n")
+
+
+
+# np.concatenate -> Joins a sequence of arrays along an existing axis.
+c=np.arange(1,7).reshape(2,3)
+print("c : ",c,"\n")
+d=np.arange(7,13).reshape(2,3)
+print("d : ",d,"\n")
+print(np.concatenate((c,d),axis=0)) # By rows
+print("\n")
+print(np.concatenate((c,d),axis=1)) # By Columns
+
+
+# np.unique() -> Returns the sorted unique elements of an array
+e=np.array([1,1,1,2,2,3,2,1,3,4,2,5,6,3,5,4,3,2,1,44,5,5,4,9,6,7,8,8,7,6,5,0])
+print("e: ",e,"\n")
+print("Unique elements of e : ",np.unique(e),"\n")
+
+
+# np.expand_dims() -> Expands the shape of an array
+f=np.random.randint(1,100,10)
+print("f: ",f,"\n")
+print("Shape of f: ",f.shape)
+f=np.expand_dims(f,axis=0)
+print("Expanded f: ",f,"\n")
+print("Shape of f: ",f.shape)
+
+
+# np.where() -> Returns the indices of elements that satisfy a condition
+g=np.random.randint(1,100,10)
+print(g)
+
+print("g greater than 55 indices : ",np.where(g>55),"\n")
+print("g less than 35 indices :",np.where(g<35),"\n")
+
+# replace all values lessser than 50 with zero
+#np.where(condition,true,false)
+print("Replacing the values less than 50 with 0: ",np.where(g>50,g,0))
+
+print("Even values in g are : ",np.where(g%2==0,g,0))
+
+
+# np.argmax() ->return position of maximum elements in a particular array 
+print("The maximum value in g array in",np.argmax(g),"position  ")
+
+# np.argmin() -> return position of minimum elements in a particular array
+print("The minimum value in g array in",np.argmin(g),"position")
+
+
+# np.cumsum() -> return cumulative sum of elements in a particular array
+print("The cumulative sum of the array g is :",np.cumsum(g)," \n")
+
+# np.cumprod() -> return cumulative product of elements in a particular array
+print("The cumulative product of the elements in the array g is :",np.cumprod(g),"\n")
+
+
+# np.percentile() -> return the nth percentile of the array elements
+print("The 50th percentile of the array g is :",np.percentile(g,50),"\n")
+
+# np.median() -> return the median of the array element
+print("The median of the array g is :",np.median(g),"\n")
+
+# np.histogram
+print("The histogram of the array g is :",np.histogram(g,bins=[10,20,30,40,50,60,70,80,90,100]),"\n")
