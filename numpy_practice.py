@@ -227,3 +227,15 @@ print("The median of the array g is :",np.median(g),"\n")
 
 # np.histogram
 print("The histogram of the array g is :",np.histogram(g,bins=[10,20,30,40,50,60,70,80,90,100]),"\n")
+
+# np.corrcoef -> tells the relation btw two quantities
+salary=np.array([20000,35000,10000,45000,15000])
+experience=np.array([4,1,1,3,1])
+print("The correraltion btw salary and experience is:",np.corrcoef(salary,experience))
+
+# np.isin -> checks multiple elements in the array is there or not
+a=np.random.randint(1,101,10)
+print(a)
+items=[10,20,30,40,50,60,70,80,90,100]
+print(items)
+print("Checking items in the array a is :",np.isin(a,items))
