@@ -239,3 +239,7 @@ print(a)
 items=[10,20,30,40,50,60,70,80,90,100]
 print(items)
 print("Checking items in the array a is :",np.isin(a,items))
+
+# np.flip -> reverse the order of array along the specified axis
+print(np.flip(a))
+
